@@ -10,7 +10,7 @@
   elemAtMod = set: index:
     builtins.elemAt set (lib.mod index (builtins.length set));
 
-  maxSet = lib.fold lib.max 0;
+  maxSet = lib.foldr lib.max 0;
 
   repeatString = str: count: lib.concatStringsSep "" (lib.genList (_: str) count);
 }
